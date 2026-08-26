@@ -1,5 +1,7 @@
-package com.example.product_api;
+package com.example.productservice.controller;
 
+import com.example.productservice.entity.Product;
+import com.example.productservice.service.ProductService;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -22,6 +24,11 @@ public class ProductController {
 
     @PutMapping("/{id}")
     public Product update(@PathVariable Long id, @RequestBody Product p) { return service.update(id, p); }
+
+    @PostMapping("/{id}/reduce")
+    public Product reduce(@PathVariable Long id, @RequestParam int quantity) {
+        return service.reduceInventory(id, quantity);
+    }
 
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) { service.delete(id); }
